@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kric7 Stylish Calculator</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #1f1c2c, #928dab);
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+  }
+
+  .calculator {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    text-align: center;
+    width: 320px;
+  }
+
+  #result {
+    width: 100%;
+    height: 70px;
+    font-size: 30px;
+    border-radius: 15px;
+    border: none;
+    padding: 10px 20px;
+    text-align: right;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    box-shadow: inset 0 5px 15px rgba(0,0,0,0.3);
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+  }
+
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+  }
+
+  .buttons button {
+    height: 65px;
+    border-radius: 15px;
+    border: none;
+    font-size: 24px;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    font-weight: bold;
+  }
+
+  .num {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+  }
+
+  .num:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  }
+
+  .operator {
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  }
+
+  .operator:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  }
+
+  .equals {
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    grid-column: span 2;
+  }
+
+  .equals:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  }
+
+  .clear {
+    background: linear-gradient(135deg, #f7971e, #ffd200);
+  }
+
+  .clear:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  }
+
+  @media (max-width: 400px) {
+    .calculator { width: 90%; padding: 30px; }
+    #result { height: 60px; font-size: 26px; }
+    .buttons button { height: 55px; font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="calculator">
+  <input type="text" id="result" placeholder="0" disabled>
+  <div class="buttons">
+    <button class="num" data-value="7">7</button>
+    <button class="num" data-value="8">8</button>
+    <button class="num" data-value="9">9</button>
+    <button class="operator" data-value="/">/</button>
+
+    <button class="num" data-value="4">4</button>
+    <button class="num" data-value="5">5</button>
+    <button class="num" data-value="6">6</button>
+    <button class="operator" data-value="*">*</button>
+
+    <button class="num" data-value="1">1</button>
+    <button class="num" data-value="2">2</button>
+    <button class="num" data-value="3">3</button>
+    <button class="operator" data-value="-">-</button>
+
+    <button class="num" data-value="0">0</button>
+    <button class="equals">=</button>
+    <button class="clear">C</button>
+    <button class="operator" data-value="+">+</button>
+  </div>
+</div>
+
+<script>
+const result = document.getElementById('result');
+let currentInput = '';
+let operator = '';
+let previousInput = '';
+
+document.querySelectorAll('.num, .operator').forEach(button => {
+  button.addEventListener('click', () => {
+    const value = button.getAttribute('data-value');
+    if (button.classList.contains('operator')) {
+      if (!currentInput) return;
+      operator = value;
+      previousInput = currentInput;
+      currentInput = '';
+    } else {
+      currentInput += value;
+    }
+    updateDisplay();
+  });
+});
+
+document.querySelector('.equals').addEventListener('click', () => {
+  if (!previousInput || !currentInput || !operator) return;
+  currentInput = eval(previousInput + operator + currentInput);
+  operator = '';
+  previousInput = '';
+  updateDisplay();
+});
+
+document.querySelector('.clear').addEventListener('click', () => {
+  currentInput = '';
+  previousInput = '';
+  operator = '';
+  updateDisplay();
+});
+
+function updateDisplay() {
+  result.value = currentInput || '0';
+}
+</script>
+</body>
+</html>
